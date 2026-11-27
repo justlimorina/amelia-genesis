@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+
+if [ -f /etc/bash.bashrc ] && ! grep -q '/etc/profile.d/amelia-cli.sh' /etc/bash.bashrc; then
+    cat >> /etc/bash.bashrc << 'EOF'
+
+# Amelia Linux interactive shell enhancements (aliases, fastfetch, starship)
+if [ -n "$PS1" ] && [ -r /etc/profile.d/amelia-cli.sh ]; then
+    . /etc/profile.d/amelia-cli.sh
+fi
+EOF
+fi
+
+if [ -d /home/user ] && [ -f /etc/skel/.config/starship.toml ]; then
+    mkdir -p /home/user/.config
+    cp -n /etc/skel/.config/starship.toml /home/user/.config/starship.toml || true
+    chown -R user:user /home/user/.config || true
+fi

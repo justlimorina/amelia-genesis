@@ -16,6 +16,8 @@ stage*/
 *.contents
 *.files
 *.packages
+*.packages.*
+binary.modified_timestamps
 
 # Logs
 *.log

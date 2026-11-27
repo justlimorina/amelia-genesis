@@ -75,6 +75,7 @@ fonts-liberation2
 fonts-croscore
 fonts-crosextra-carlito
 fonts-crosextra-caladea
+fonts-nerd-symbols
 
 # Performance, Power & Memory Optimization
 systemd-zram-generator
@@ -86,6 +87,7 @@ bat
 eza
 ripgrep
 fd-find
+starship
 
 # Boot, Partition, Backup & Installer
 plymouth
