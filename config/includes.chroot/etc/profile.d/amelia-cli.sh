@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Amelia Linux CLI Enhancements
 # Automatically loaded for interactive shells
 

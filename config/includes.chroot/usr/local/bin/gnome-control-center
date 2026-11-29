@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 if [ -r /usr/lib/amelia/libamelia-about-logo.so ] && [ -z "${LD_PRELOAD:-}" ]; then
     export LD_PRELOAD="/usr/lib/amelia/libamelia-about-logo.so"
 fi

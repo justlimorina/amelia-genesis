@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 set -e
 
 echo "Updating Font Cache for Adwaita Sans and Adwaita Mono..."

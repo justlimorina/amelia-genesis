@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 set -e
 
 if [ -f /etc/bash.bashrc ] && ! grep -q '/etc/profile.d/amelia-cli.sh' /etc/bash.bashrc; then

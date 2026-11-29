@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 set -e
 
 echo "Ensuring Flatpak & Flathub configuration..."

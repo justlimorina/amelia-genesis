@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Session startup dispatcher for Amelia:
 # - Enforces desktop panel & extension dconf settings on first login
 # - Launches Calamares directly when 'amelia.mode=install' was selected in boot menu
@@ -22,7 +23,7 @@ if [ ! -f "$INIT_FLAG" ] && command -v dconf >/dev/null 2>&1; then
     fi
 
     # Ensure extensions are enabled
-    gsettings set org.gnome.shell enabled-extensions "['dash-to-panel@jderose9.github.com', 'arcmenu@arcmenu.com', 'appindicatorsupport@rgcjonas.gmail.com', 'ding@rastersoft.com', 'add-to-desktop@tommimon.github.com']" 2>/dev/null || true
+    gsettings set org.gnome.shell enabled-extensions "['dash-to-panel@jderose9.github.com', 'arcmenu@arcmenu.com', 'appindicatorsupport@rgcjonas.gmail.com', 'ding@rastersoft.com']" 2>/dev/null || true
 
     touch "$INIT_FLAG"
 fi
