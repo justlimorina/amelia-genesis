@@ -30,7 +30,7 @@
       <img src="https://img.shields.io/badge/Installer-Calamares-5c3b88?style=flat" alt="Calamares">
     </a>
     <a href="LICENSE">
-      <img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=flat" alt="GPL-3.0 License">
+      <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat" alt="MIT License">
     </a>
     <a href="https://github.com/justlimorina/amelia-genesis/stargazers">
       <img src="https://img.shields.io/github/stars/justlimorina/amelia-genesis?style=flat&color=yellow" alt="Stars">
@@ -82,7 +82,7 @@ Amelia Linux is maintained across two parallel branches, catering to different w
 
 ### 🖥️ Minimal GNOME Experience (Zero Bloatware)
 - Installed exclusively via `gnome-core` rather than full `gnome` to eliminate background bloatware and unnecessary daemon overhead.
-- Enhanced with refined extensions: **Dash to Panel**, **ArcMenu**, **AppIndicator**, and **Add to Desktop**.
+- Enhanced with refined extensions: **Dash to Panel**, **ArcMenu**, **AppIndicator**, and **Desktop Icons NG (DING)**.
 
 ### 💾 Live USB with Persistence
 - Native bootloader entries for both a clean guest session and **Amelia Linux Live with Persistence**.
@@ -161,6 +161,6 @@ Contributions are warmly welcomed! Feel free to report bugs, suggest features, o
 
 ## 📄 License
 
-Amelia Linux scripts, configuration files, and tools (including Amelia Welcome) are released under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE). Upstream Debian packages, third-party artwork, and desktop components remain under their respective licenses.
+Amelia Linux scripts, configuration files, hooks, and custom tools (including Amelia Welcome and the settings logo shim) are released under the [MIT License](LICENSE). Upstream Debian packages, third-party artwork, and desktop extensions remain under their respective upstream licenses.
 
 <p align="right">(<a href="#readme-top">back to top ↑</a>)</p>

@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 set -e
 
 # 1. Remove Live-only installer launchers, wrappers, sudoers, and USB persistence helpers

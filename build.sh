@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: MIT
 set -euo pipefail
 
 # Compile GNOME Settings About dark/light logo shim on host if gcc is available

@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 set -eu
 
 DEV="$(blkid -L persistence 2>/dev/null || true)"

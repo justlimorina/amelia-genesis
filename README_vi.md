@@ -30,7 +30,7 @@
       <img src="https://img.shields.io/badge/Tr%C3%ACnh%20c%C3%A0i%20%C4%91%E1%BA%B7t-Calamares-5c3b88?style=flat" alt="Calamares">
     </a>
     <a href="LICENSE">
-      <img src="https://img.shields.io/badge/Gi%E1%BA%A5y%20ph%C3%A9p-GPL--3.0-blue.svg?style=flat" alt="GPL-3.0 License">
+      <img src="https://img.shields.io/badge/Gi%E1%BA%A5y%20ph%C3%A9p-MIT-blue.svg?style=flat" alt="MIT License">
     </a>
     <a href="https://github.com/justlimorina/amelia-genesis/stargazers">
       <img src="https://img.shields.io/github/stars/justlimorina/amelia-genesis?style=flat&color=yellow" alt="Stars">
@@ -82,7 +82,7 @@ Amelia Linux được phát triển và duy trì song song trên hai nhánh chuy
 
 ### 🖥️ Môi trường GNOME tối giản (Không Bloatware)
 - Cài đặt tinh gọn thông qua gói `gnome-core` (thay vì toàn bộ bộ cài `gnome` cồng kềnh), loại bỏ các ứng dụng thừa và dịch vụ chạy ngầm không cần thiết.
-- Tích hợp sẵn các tiện ích mở rộng cao cấp: **Dash to Panel**, **ArcMenu**, **AppIndicator**, và **Add to Desktop**.
+- Tích hợp sẵn các tiện ích mở rộng chọn lọc: **Dash to Panel**, **ArcMenu**, **AppIndicator**, và **Desktop Icons NG (DING)**.
 
 ### 💾 USB Live hỗ trợ lưu phiên (Persistence)
 - Menu khởi động cung cấp tùy chọn chạy thử sạch hoặc **Amelia Linux Live with Persistence**.
@@ -161,6 +161,6 @@ Mọi sự đóng góp từ cộng đồng đều được hoan nghênh nhiệt 
 
 ## 📄 Giấy phép
 
-Các tập lệnh, tệp cấu hình và công cụ phát triển riêng của Amelia Linux (bao gồm Amelia Welcome) được phát hành theo [Giấy phép Công cộng GNU v3.0 (GPL-3.0)](LICENSE). Các gói phần mềm upstream của Debian, hình ảnh và thành phần từ bên thứ ba tuân theo giấy phép gốc tương ứng.
+Các tập lệnh, tệp cấu hình, hook và công cụ phát triển riêng của Amelia Linux (bao gồm Amelia Welcome và shim logo Settings) được phát hành theo [Giấy phép MIT (MIT License)](LICENSE). Các gói phần mềm upstream của Debian, hình ảnh và extension từ bên thứ ba tuân theo giấy phép gốc tương ứng.
 
 <p align="right">(<a href="#readme-top">lên đầu trang ↑</a>)</p>

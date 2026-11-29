@@ -12,6 +12,7 @@ stage*/
 *.iso.zsync
 *.hybrid.iso
 *.img
+*.so
 *.tar
 *.contents
 *.files
