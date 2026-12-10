@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 set -e
 
-echo "Setting up Calamares desktop launcher and cleaning duplicate Debian launchers..."
+echo "Cleaning duplicate Debian Calamares launchers..."
 
 # Remove/divert duplicate Debian Calamares launchers (red Debian swirl icon on dock/desktop)
 for dup in \
@@ -14,14 +14,3 @@ do
     fi
     rm -f "$dup" || true
 done
-
-if [ -f /etc/skel/Desktop/install-amelia.desktop ]; then
-    chmod +x /etc/skel/Desktop/install-amelia.desktop
-fi
-
-if [ -d /home/user ]; then
-    mkdir -p /home/user/Desktop
-    cp /etc/skel/Desktop/install-amelia.desktop /home/user/Desktop/
-    chmod +x /home/user/Desktop/install-amelia.desktop
-    chown -R user:user /home/user/Desktop || true
-fi

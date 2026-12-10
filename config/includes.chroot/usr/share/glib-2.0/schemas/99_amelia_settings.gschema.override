@@ -26,7 +26,7 @@ prompt-for-nonfree=false
 
 [org.gnome.shell]
 favorite-apps=['install-amelia.desktop', 'amelia-welcome.desktop', 'firefox-esr.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop', 'org.gnome.Ptyxis.desktop']
-enabled-extensions=['dash-to-panel@jderose9.github.com', 'arcmenu@arcmenu.com', 'appindicatorsupport@rgcjonas.gmail.com', 'ding@rastersoft.com']
+enabled-extensions=['dash-to-panel@jderose9.github.com', 'arcmenu@arcmenu.com', 'ubuntu-appindicators@ubuntu.com']
 
 [org.gnome.shell.extensions.dash-to-panel]
 animate-appicon-hover-animation-extent={'RIPPLE': 4, 'PLANK': 4, 'SIMPLE': 1}
@@ -39,13 +39,14 @@ dot-position='BOTTOM'
 extension-version=74
 focus-highlight-dominant=true
 hotkeys-overlay-combo='TEMPORARILY'
-panel-anchors='{"0":"MIDDLE","BOE-0x00000000":"MIDDLE"}'
-panel-element-positions='{"0":[{"element":"showAppsButton","visible":false,"position":"stackedTL"},{"element":"activitiesButton","visible":false,"position":"stackedTL"},{"element":"leftBox","visible":true,"position":"stackedTL"},{"element":"taskbar","visible":true,"position":"centerMonitor"},{"element":"centerBox","visible":true,"position":"stackedBR"},{"element":"rightBox","visible":true,"position":"stackedBR"},{"element":"systemMenu","visible":true,"position":"stackedBR"},{"element":"dateMenu","visible":true,"position":"stackedBR"},{"element":"desktopButton","visible":true,"position":"stackedBR"}],"BOE-0x00000000":[{"element":"showAppsButton","visible":false,"position":"stackedTL"},{"element":"activitiesButton","visible":false,"position":"stackedTL"},{"element":"leftBox","visible":true,"position":"stackedTL"},{"element":"taskbar","visible":true,"position":"centerMonitor"},{"element":"centerBox","visible":true,"position":"stackedBR"},{"element":"rightBox","visible":true,"position":"stackedBR"},{"element":"systemMenu","visible":true,"position":"stackedBR"},{"element":"dateMenu","visible":true,"position":"stackedBR"},{"element":"desktopButton","visible":true,"position":"stackedBR"}]}'
+panel-position='BOTTOM'
+panel-anchors='{"0":"MIDDLE","Virtual-1":"MIDDLE","Virtual-0":"MIDDLE","eDP-1":"MIDDLE","DP-1":"MIDDLE","HDMI-1":"MIDDLE","BOE-0x00000000":"MIDDLE"}'
+panel-element-positions='{"0":[{"element":"showAppsButton","visible":false,"position":"stackedTL"},{"element":"activitiesButton","visible":false,"position":"stackedTL"},{"element":"leftBox","visible":true,"position":"stackedTL"},{"element":"taskbar","visible":true,"position":"centerMonitor"},{"element":"centerBox","visible":true,"position":"stackedBR"},{"element":"rightBox","visible":true,"position":"stackedBR"},{"element":"systemMenu","visible":true,"position":"stackedBR"},{"element":"dateMenu","visible":true,"position":"stackedBR"},{"element":"desktopButton","visible":false,"position":"stackedBR"}],"Virtual-1":[{"element":"showAppsButton","visible":false,"position":"stackedTL"},{"element":"activitiesButton","visible":false,"position":"stackedTL"},{"element":"leftBox","visible":true,"position":"stackedTL"},{"element":"taskbar","visible":true,"position":"centerMonitor"},{"element":"centerBox","visible":true,"position":"stackedBR"},{"element":"rightBox","visible":true,"position":"stackedBR"},{"element":"systemMenu","visible":true,"position":"stackedBR"},{"element":"dateMenu","visible":true,"position":"stackedBR"},{"element":"desktopButton","visible":false,"position":"stackedBR"}],"eDP-1":[{"element":"showAppsButton","visible":false,"position":"stackedTL"},{"element":"activitiesButton","visible":false,"position":"stackedTL"},{"element":"leftBox","visible":true,"position":"stackedTL"},{"element":"taskbar","visible":true,"position":"centerMonitor"},{"element":"centerBox","visible":true,"position":"stackedBR"},{"element":"rightBox","visible":true,"position":"stackedBR"},{"element":"systemMenu","visible":true,"position":"stackedBR"},{"element":"dateMenu","visible":true,"position":"stackedBR"},{"element":"desktopButton","visible":false,"position":"stackedBR"}],"BOE-0x00000000":[{"element":"showAppsButton","visible":false,"position":"stackedTL"},{"element":"activitiesButton","visible":false,"position":"stackedTL"},{"element":"leftBox","visible":true,"position":"stackedTL"},{"element":"taskbar","visible":true,"position":"centerMonitor"},{"element":"centerBox","visible":true,"position":"stackedBR"},{"element":"rightBox","visible":true,"position":"stackedBR"},{"element":"systemMenu","visible":true,"position":"stackedBR"},{"element":"dateMenu","visible":true,"position":"stackedBR"},{"element":"desktopButton","visible":false,"position":"stackedBR"}]}'
 panel-lengths='{}'
-panel-positions='{"0":"TOP","BOE-0x00000000":"TOP"}'
+panel-positions='{"0":"BOTTOM","Virtual-1":"BOTTOM","Virtual-0":"BOTTOM","eDP-1":"BOTTOM","DP-1":"BOTTOM","HDMI-1":"BOTTOM","BOE-0x00000000":"BOTTOM"}'
 panel-sizes='{}'
 prefs-opened=true
-window-preview-title-position='TOP'
+window-preview-title-position='BOTTOM'
 
 [org.gnome.shell.extensions.arcmenu]
 apps-show-generic-names=false
@@ -61,18 +62,15 @@ menu-button-icon='/usr/share/pixmaps/amelia-logo-symbolic.svg'
 menu-button-icon-size=29
 menu-button-padding=12
 menu-button-position-offset=10
-menu-layout='windows'
-pinned-apps=[{'id': 'org.gnome.Nautilus.desktop'}, {'id': 'google-chrome.desktop'}, {'id': 'onlyoffice-desktopeditors.desktop'}]
+menu-layout='chromebook'
+pinned-apps=[{'id': 'firefox-esr.desktop'}, {'id': 'org.gnome.Nautilus.desktop'}, {'id': 'org.gnome.Software.desktop'}]
 search-entry-border-radius=(true, 25)
 search-hidden=false
 show-hidden-recent-files=false
 vert-separator=true
 
-[org.gnome.shell.extensions.ding]
-show-home=true
-show-trash=true
-icon-size='standard'
-show-drop-place=true
+[org.gnome.desktop.peripherals.touchpad]
+tap-to-click=true
 
 [org.gnome.shell.extensions.appindicator]
 tray-pos='right'

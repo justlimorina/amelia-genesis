@@ -82,7 +82,7 @@ Amelia Linux is maintained across two parallel branches, catering to different w
 
 ### 🖥️ Minimal GNOME Experience (Zero Bloatware)
 - Installed exclusively via `gnome-core` rather than full `gnome` to eliminate background bloatware and unnecessary daemon overhead.
-- Enhanced with refined extensions: **Dash to Panel**, **ArcMenu**, **AppIndicator**, and **Desktop Icons NG (DING)**.
+- Enhanced with refined extensions: **Dash to Panel**, **ArcMenu**, and **AppIndicator**, configured with a clean ChromeOS-style bottom shelf and Chromebook-style launcher.
 
 ### 💾 Live USB with Persistence
 - Native bootloader entries for both a clean guest session and **Amelia Linux Live with Persistence**.
@@ -95,7 +95,7 @@ Amelia Linux is maintained across two parallel branches, catering to different w
 ### 🛠️ Amelia Welcome Hub
 - First-boot interactive companion application built with GTK4 and Libadwaita.
 - **1-Click Popular App Installer**: Google Chrome, VS Code, Steam, Discord, Spotify, Heroic Games Launcher, and more.
-- **System Tools & Maintenance**: Desktop customization shortcuts, Timeshift restore points, proprietary NVIDIA driver detector and installer, and USB persistence initializers.
+- **System Tools & Maintenance**: Desktop customization shortcuts, Timeshift restore points, proprietary NVIDIA driver detector and installer, USB persistence initializers, and 1-click Vietnamese input (`fcitx5-lotus`) setup when running in Vietnamese.
 
 ### 📄 On-Demand ONLYOFFICE Integration
 - Discoverable in GNOME Software Center and Amelia Welcome without inflating ISO download size.

@@ -58,6 +58,9 @@ printf 'DISTRIB_ID=Debian\nDISTRIB_RELEASE=%s\nDISTRIB_CODENAME=%s\nDISTRIB_DESC
     "${VERSION_CODENAME:-testing}" \
     "${PRETTY_NAME:-Debian GNU/Linux}" \
     > /etc/upstream-release/lsb-release
+if [ -x /usr/libexec/amelia-lotus-sources ]; then
+    /usr/libexec/amelia-lotus-sources --sync || true
+fi
 SYNC_EOF
 chmod 0755 /usr/libexec/amelia-sync-upstream-release
 /usr/libexec/amelia-sync-upstream-release

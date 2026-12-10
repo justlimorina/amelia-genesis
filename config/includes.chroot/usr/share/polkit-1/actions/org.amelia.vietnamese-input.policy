@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Amelia Linux</vendor>
+  <vendor_url>https://github.com/justlimorina/amelia-genesis</vendor_url>
+  <icon_name>amelia_logo</icon_name>
+
+  <action id="org.amelia.vietnamese-input.setup">
+    <description>Install and configure Vietnamese input method (fcitx5-lotus)</description>
+    <description xml:lang="vi">Cài đặt và cấu hình bộ gõ tiếng Việt (fcitx5-lotus)</description>
+    <message>Authentication is required to configure the fcitx5-lotus repository and install Vietnamese input method support.</message>
+    <message xml:lang="vi">Cần xác thực để thêm kho phần mềm fcitx5-lotus và cài đặt bộ gõ tiếng Việt.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/amelia-setup-vietnamese-input</annotate>
+  </action>
+</policyconfig>
