@@ -1,0 +1,155 @@
+# SPDX-License-Identifier: MIT
+name: Build Amelia Linux ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag (leave empty for auto: <branch>-YYYYMMDD-<sha>)"
+        required: false
+        default: ""
+        type: string
+      prerelease:
+        description: "Publish as Pre-release"
+        required: false
+        default: true
+        type: boolean
+      compression:
+        description: "SquashFS compression type"
+        required: false
+        default: "xz"
+        type: choice
+        options:
+          - xz
+          - zstd
+          - gzip
+
+permissions:
+  contents: write
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free disk space on runner
+        run: |
+          echo "=== Disk before cleanup ==="
+          df -h /
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/local/lib/android \
+            /opt/ghc \
+            /opt/hostedtoolcache/CodeQL \
+            /usr/local/.ghcup
+          sudo docker image prune -af || true
+          echo "=== Disk after cleanup ==="
+          df -h /
+
+      - name: Build ISO inside debian:stable container
+        env:
+          LB_COMP: ${{ inputs.compression }}
+        run: |
+          sudo docker run --rm --privileged \
+            -v "${GITHUB_WORKSPACE}:/work" \
+            -w /work \
+            -e DEBIAN_FRONTEND=noninteractive \
+            -e LB_COMP="${LB_COMP}" \
+            debian:stable bash -euo pipefail -c '
+              apt-get update
+              apt-get install -y --no-install-recommends \
+                live-build \
+                debootstrap \
+                gcc \
+                libc6-dev \
+                sudo \
+                ca-certificates \
+                squashfs-tools \
+                xorriso \
+                mtools \
+                dosfstools
+              sed -i "s/^LB_CHROOT_SQUASHFS_COMPRESSION_TYPE=.*/LB_CHROOT_SQUASHFS_COMPRESSION_TYPE=\"${LB_COMP}\"/" config/chroot
+              chmod +x build.sh
+              ./build.sh
+            '
+
+      - name: Compress build log
+        if: always()
+        run: |
+          if [ -f build.log ]; then
+            gzip -c build.log > build.log.gz
+          fi
+
+      - name: Upload build log artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ github.run_number }}
+          path: build.log.gz
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Publish ISO to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+          INPUT_PRERELEASE: ${{ inputs.prerelease }}
+          INPUT_COMP: ${{ inputs.compression }}
+        run: |
+          set -euo pipefail
+          ISO_PATH=$(ls -1 *.hybrid.iso | head -n 1)
+          if [ -z "${ISO_PATH}" ] || [ ! -f "${ISO_PATH}" ]; then
+            echo "ERROR: No .hybrid.iso file produced." >&2
+            exit 1
+          fi
+
+          ISO_NAME=$(basename "${ISO_PATH}")
+          ISO_BYTES=$(stat -c%s "${ISO_PATH}")
+          ISO_SIZE_HUMAN=$(du -h "${ISO_PATH}" | awk '{print $1}')
+          SHORT_SHA="${GITHUB_SHA::7}"
+          BRANCH_SAFE=$(echo "${GITHUB_REF_NAME}" | tr '/' '-')
+          TAG="${INPUT_TAG:-${BRANCH_SAFE}-$(date -u +%Y%m%d)-${SHORT_SHA}}"
+
+          mkdir -p release-assets
+          sha256sum "${ISO_NAME}" > "release-assets/${ISO_NAME}.sha256"
+
+          # GitHub Releases hard limit is 2 GiB (2,147,483,648 bytes); split if > ~1.95 GiB
+          MAX_SINGLE_BYTES=2097152000
+          if [ "${ISO_BYTES}" -le "${MAX_SINGLE_BYTES}" ]; then
+            ln -f "${ISO_PATH}" "release-assets/${ISO_NAME}"
+            printf '%s\n' \
+              "Automated build of **Amelia Linux** from \`${GITHUB_REF_NAME}\` (\`${SHORT_SHA}\`)." \
+              "" \
+              "- **File:** \`${ISO_NAME}\` (${ISO_SIZE_HUMAN})" \
+              "- **SquashFS Compression:** \`${INPUT_COMP}\`" \
+              "- **Verify checksum:** \`sha256sum -c ${ISO_NAME}.sha256\`" \
+              > release-notes.md
+          else
+            split -b 1900M --numeric-suffixes=1 "${ISO_PATH}" "release-assets/${ISO_NAME}.part."
+            (cd release-assets && sha256sum "${ISO_NAME}.part."* > "${ISO_NAME}.parts.sha256")
+            printf '%s\n' \
+              "Automated build of **Amelia Linux** from \`${GITHUB_REF_NAME}\` (\`${SHORT_SHA}\`)." \
+              "" \
+              "- **Image:** \`${ISO_NAME}\` (${ISO_SIZE_HUMAN}, split into 1900 MiB parts to stay within GitHub Releases 2 GiB/file limit)" \
+              "- **SquashFS Compression:** \`${INPUT_COMP}\`" \
+              "- **Reassemble & verify:**" \
+              '```bash' \
+              "cat ${ISO_NAME}.part.* > ${ISO_NAME}" \
+              "sha256sum -c ${ISO_NAME}.sha256" \
+              '```' \
+              > release-notes.md
+          fi
+
+          EXTRA_FLAGS=""
+          if [ "${INPUT_PRERELEASE}" = "true" ]; then
+            EXTRA_FLAGS="--prerelease"
+          fi
+
+          gh release create "${TAG}" release-assets/* \
+            --title "Amelia Linux (${TAG})" \
+            --notes-file release-notes.md \
+            ${EXTRA_FLAGS}

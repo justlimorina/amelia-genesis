@@ -18,6 +18,29 @@ if [ -d /usr/share/images/desktop-base ]; then
 fi
 
 echo "Compiling Dconf GLib Schemas for Amelia GNOME settings..."
+AMELIA_OVERRIDE="/usr/share/glib-2.0/schemas/99_amelia_settings.gschema.override"
+
+ARCMENU_SCHEMA_DIR="/usr/share/gnome-shell/extensions/arcmenu@arcmenu.com/schemas"
+if [ -f "${ARCMENU_SCHEMA_DIR}/org.gnome.shell.extensions.arcmenu.gschema.xml" ]; then
+    cp -f "${ARCMENU_SCHEMA_DIR}/org.gnome.shell.extensions.arcmenu.gschema.xml" /usr/share/glib-2.0/schemas/
+    if [ -f "$AMELIA_OVERRIDE" ]; then
+        awk '/^\[org\.gnome\.shell\.extensions\.arcmenu\]/{f=1} /^\[/ && !/^\[org\.gnome\.shell\.extensions\.arcmenu\]/{f=0} f{print}' \
+            "$AMELIA_OVERRIDE" > "${ARCMENU_SCHEMA_DIR}/99_amelia_arcmenu.gschema.override"
+        if command -v glib-compile-schemas >/dev/null 2>&1; then
+            glib-compile-schemas "$ARCMENU_SCHEMA_DIR" || true
+        fi
+    fi
+fi
+
+DTP_SCHEMA_DIR="/usr/share/gnome-shell/extensions/dash-to-panel@jderose9.github.com/schemas"
+if [ -f "${DTP_SCHEMA_DIR}/org.gnome.shell.extensions.dash-to-panel.gschema.xml" ] && [ -f "$AMELIA_OVERRIDE" ]; then
+    awk '/^\[org\.gnome\.shell\.extensions\.dash-to-panel\]/{f=1} /^\[/ && !/^\[org\.gnome\.shell\.extensions\.dash-to-panel\]/{f=0} f{print}' \
+        "$AMELIA_OVERRIDE" > "${DTP_SCHEMA_DIR}/99_amelia_dashtopanel.gschema.override"
+    if command -v glib-compile-schemas >/dev/null 2>&1; then
+        glib-compile-schemas "$DTP_SCHEMA_DIR" || true
+    fi
+fi
+
 if command -v glib-compile-schemas >/dev/null 2>&1; then
     glib-compile-schemas /usr/share/glib-2.0/schemas || true
 fi

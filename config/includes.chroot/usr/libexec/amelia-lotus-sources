@@ -1,0 +1,26 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Point the fcitx5-lotus APT source at the current Debian upstream codename.
+# Lotus repo uses Debian release codenames (e.g., trixie/forky) rather than suite aliases; codename comes from the diverted upstream os-release.
+# --sync: only update an existing source, and only if the new suite is already published.
+set -eu
+
+SRC_FILE="/etc/apt/sources.list.d/fcitx5-lotus.sources"
+RELEASE_FILE="/usr/lib/os-release.debian"
+[ -r "$RELEASE_FILE" ] || exit 1
+
+CODENAME="$(. "$RELEASE_FILE" && printf '%s' "${VERSION_CODENAME:-}")"
+[ -n "$CODENAME" ] || exit 1
+URL="https://fcitx5-lotus.pages.dev/apt/${CODENAME}"
+
+if [ "${1:-}" = "--sync" ]; then
+    [ -f "$SRC_FILE" ] || exit 0
+    grep -q "^Suites: ${CODENAME}$" "$SRC_FILE" && exit 0
+    # Wait until Lotus publishes the new Debian release codename; keep old suite otherwise.
+    curl -fsI --max-time 5 "${URL}/dists/${CODENAME}/Release" >/dev/null 2>&1 || exit 0
+fi
+
+mkdir -p /etc/apt/sources.list.d
+printf 'Types: deb\nURIs: %s\nSuites: %s\nComponents: main\nSigned-By: /usr/share/keyrings/fcitx5-lotus.gpg\n' \
+    "$URL" "$CODENAME" > "$SRC_FILE"
+chmod 644 "$SRC_FILE"

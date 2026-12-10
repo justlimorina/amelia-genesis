@@ -82,7 +82,7 @@ Amelia Linux được phát triển và duy trì song song trên hai nhánh chuy
 
 ### 🖥️ Môi trường GNOME tối giản (Không Bloatware)
 - Cài đặt tinh gọn thông qua gói `gnome-core` (thay vì toàn bộ bộ cài `gnome` cồng kềnh), loại bỏ các ứng dụng thừa và dịch vụ chạy ngầm không cần thiết.
-- Tích hợp sẵn các tiện ích mở rộng chọn lọc: **Dash to Panel**, **ArcMenu**, **AppIndicator**, và **Desktop Icons NG (DING)**.
+- Tích hợp sẵn các tiện ích mở rộng chọn lọc: **Dash to Panel**, **ArcMenu**, và **AppIndicator**, cấu hình theo phong cách thanh shelf dưới đáy và launcher gọn gàng kiểu ChromeOS.
 
 ### 💾 USB Live hỗ trợ lưu phiên (Persistence)
 - Menu khởi động cung cấp tùy chọn chạy thử sạch hoặc **Amelia Linux Live with Persistence**.
@@ -95,7 +95,7 @@ Amelia Linux được phát triển và duy trì song song trên hai nhánh chuy
 ### 🛠️ Trung tâm hỗ trợ Amelia Welcome Hub
 - Ứng dụng đồng hành viết bằng GTK4 và Libadwaita tự động mở khi vào hệ thống:
   - **Cài đặt 1-Click ứng dụng phổ biến**: Google Chrome, VS Code, Steam, Discord, Spotify, Heroic Games Launcher...
-  - **Công cụ hệ thống**: Phím tắt tùy biến giao diện, điểm khôi phục nhanh Timeshift, phát hiện và cài đặt driver card đồ họa NVIDIA chính thức, khởi tạo phân vùng USB persistence.
+  - **Công cụ hệ thống**: Phím tắt tùy biến giao diện, điểm khôi phục nhanh Timeshift, phát hiện và cài đặt driver card đồ họa NVIDIA chính thức, khởi tạo phân vùng USB persistence, và cài đặt 1-Click bộ gõ tiếng Việt (`fcitx5-lotus`) khi sử dụng giao diện tiếng Việt.
 
 ### 📄 Tích hợp ONLYOFFICE theo nhu cầu
 - Dễ dàng cài đặt trực tiếp từ GNOME Software hoặc Amelia Welcome mà không làm phình dung lượng tệp tin ISO ban đầu.

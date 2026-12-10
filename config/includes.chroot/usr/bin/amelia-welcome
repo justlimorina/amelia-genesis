@@ -166,6 +166,13 @@ STRINGS = {
         "bug_copy_btn": "Copy Info",
         "startup_title": "Show Amelia Welcome on startup",
         "startup_sub": "Automatically open this window when signing in to the desktop",
+        "lotus_title": "Vietnamese Input Method (fcitx5-lotus)",
+        "lotus_sub": "Modern non-preedit Vietnamese typing on Fcitx5 (third-party repository)",
+        "lotus_sub_installed": "Installed — log out and sign back in to activate Fcitx5 & Lotus",
+        "lotus_install_btn": "Install",
+        "lotus_installing_btn": "Installing…",
+        "lotus_config_btn": "Configure",
+        "lotus_installed_badge": "Installed",
         # Apps Page
         "apps_page_title": "Popular Applications",
         "apps_browser_group": "Web Browsers",
@@ -220,6 +227,9 @@ STRINGS = {
         "toast_app_fail": "Could not install {name}. Check internet connection or try Software Center.",
         "toast_persist_ok": "Initialized persistence.conf! Reboot and select 'Amelia Linux Live with Persistence'.",
         "toast_persist_fail": "No ext4/btrfs/xfs partition labeled 'persistence' found.",
+        "toast_lotus_start": "Installing fcitx5-lotus in the background…",
+        "toast_lotus_done": "fcitx5-lotus installed! Log out and sign back in to start typing Vietnamese.",
+        "toast_lotus_fail": "Could not install fcitx5-lotus. Check your internet connection or authentication.",
     },
     "vi": {
         "window_title": "Chào mừng đến với Amelia Linux",
@@ -270,6 +280,13 @@ STRINGS = {
         "bug_copy_btn": "Chép cấu hình",
         "startup_title": "Mở Amelia Welcome khi khởi động",
         "startup_sub": "Tự động hiển thị cửa sổ này khi đăng nhập vào màn hình chính",
+        "lotus_title": "Bộ gõ tiếng Việt (fcitx5-lotus)",
+        "lotus_sub": "Gõ tiếng Việt hiện đại không gạch chân trên Fcitx5 (kho phần mềm bên thứ ba)",
+        "lotus_sub_installed": "Đã cài đặt — đăng xuất và đăng nhập lại để kích hoạt Fcitx5 & Lotus",
+        "lotus_install_btn": "Cài đặt",
+        "lotus_installing_btn": "Đang cài…",
+        "lotus_config_btn": "Cấu hình",
+        "lotus_installed_badge": "Đã cài",
         # Apps Page
         "apps_page_title": "Ứng dụng phổ biến",
         "apps_browser_group": "Trình duyệt Web",
@@ -324,6 +341,9 @@ STRINGS = {
         "toast_app_fail": "Không thể cài đặt {name}. Hãy kiểm tra kết nối mạng hoặc mở Kho ứng dụng.",
         "toast_persist_ok": "Đã khởi tạo persistence.conf! Hãy khởi động lại và chọn 'Amelia Linux Live with Persistence'.",
         "toast_persist_fail": "Chưa tìm thấy phân vùng ext4/btrfs/xfs mang nhãn 'persistence'.",
+        "toast_lotus_start": "Đang cài đặt bộ gõ fcitx5-lotus trong nền…",
+        "toast_lotus_done": "Đã cài xong fcitx5-lotus! Hãy đăng xuất và đăng nhập lại để gõ tiếng Việt.",
+        "toast_lotus_fail": "Không thể cài fcitx5-lotus. Hãy kiểm tra kết nối mạng hoặc xác thực.",
     },
 }
 
@@ -402,6 +422,10 @@ def is_onlyoffice_installed() -> bool:
     return is_flatpak_app_installed(ONLYOFFICE_ID)
 
 
+def is_lotus_installed() -> bool:
+    return Path("/usr/share/fcitx5/inputmethod/lotus.conf").is_file()
+
+
 def apply_onlyoffice_mime_defaults() -> None:
     if not shutil.which("xdg-mime"):
         return
@@ -449,6 +473,8 @@ class AmeliaWelcomeWindow(Adw.ApplicationWindow):
         self.lang = detect_initial_lang()
         self.oo_installing = False
         self.oo_installed = is_onlyoffice_installed()
+        self.lotus_installing = False
+        self.lotus_installed = is_lotus_installed()
         self.installing_apps: set[str] = set()
 
         self.style_mgr = Adw.StyleManager.get_default()
@@ -634,6 +660,43 @@ class AmeliaWelcomeWindow(Adw.ApplicationWindow):
 
         # 3. Desktop Tools & Guides Group
         guides_group = Adw.PreferencesGroup(title=self.t("group_guides"))
+
+        # Vietnamese Input Method recommendation (shown only in Vietnamese UI)
+        if self.lang == "vi":
+            lotus_row = Adw.ActionRow(
+                title=self.t("lotus_title"),
+                subtitle=self.t("lotus_sub_installed") if self.lotus_installed else self.t("lotus_sub"),
+            )
+            lotus_row.add_prefix(Gtk.Image.new_from_icon_name("input-keyboard-symbolic"))
+            lotus_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+            lotus_box.set_valign(Gtk.Align.CENTER)
+
+            if self.lotus_installed:
+                lotus_badge = Gtk.Label(label=self.t("lotus_installed_badge"))
+                lotus_badge.add_css_class("amelia-badge")
+                lotus_badge.set_valign(Gtk.Align.CENTER)
+                lotus_box.append(lotus_badge)
+
+                lotus_cfg_btn = Gtk.Button(label=self.t("lotus_config_btn"))
+                lotus_cfg_btn.connect("clicked", lambda *_: self._spawn(["fcitx5-configtool"]))
+                lotus_box.append(lotus_cfg_btn)
+            else:
+                lotus_spinner = Gtk.Spinner()
+                lotus_spinner.set_visible(self.lotus_installing)
+                if self.lotus_installing:
+                    lotus_spinner.start()
+                lotus_box.append(lotus_spinner)
+
+                lotus_btn = Gtk.Button(
+                    label=self.t("lotus_installing_btn") if self.lotus_installing else self.t("lotus_install_btn")
+                )
+                lotus_btn.set_sensitive(not self.lotus_installing)
+                lotus_btn.add_css_class("suggested-action")
+                lotus_btn.connect("clicked", self._on_lotus_install_clicked)
+                lotus_box.append(lotus_btn)
+
+            lotus_row.add_suffix(lotus_box)
+            guides_group.add(lotus_row)
 
         # Desktop Customization Row
         cust_row = Adw.ActionRow(
@@ -999,6 +1062,7 @@ class AmeliaWelcomeWindow(Adw.ApplicationWindow):
     def _on_toggle_language(self, *_args: object) -> None:
         self.lang = "en" if self.lang == "vi" else "vi"
         self.oo_installed = is_onlyoffice_installed()
+        self.lotus_installed = is_lotus_installed()
         self._build_ui()
         self._sync_theme_visuals()
 
@@ -1107,6 +1171,38 @@ class AmeliaWelcomeWindow(Adw.ApplicationWindow):
     def _on_init_persistence_done(self, btn: Gtk.Button, ok: bool) -> bool:
         btn.set_sensitive(True)
         self._show_toast(self.t("toast_persist_ok") if ok else self.t("toast_persist_fail"))
+        return GLib.SOURCE_REMOVE
+
+    def _on_lotus_install_clicked(self, *_args: object) -> None:
+        if self.lotus_installing:
+            return
+
+        self.lotus_installing = True
+        self._build_ui()
+        self._sync_theme_visuals()
+        self._show_toast(self.t("toast_lotus_start"))
+
+        def worker() -> None:
+            proc = subprocess.run(
+                ["pkexec", "/usr/libexec/amelia-setup-vietnamese-input"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                check=False,
+            )
+            GLib.idle_add(self._on_lotus_install_finished, proc.returncode == 0)
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _on_lotus_install_finished(self, ok: bool) -> bool:
+        self.lotus_installing = False
+        self.lotus_installed = ok or is_lotus_installed()
+        if self.lotus_installed:
+            self._show_toast(self.t("toast_lotus_done"))
+        else:
+            self._show_toast(self.t("toast_lotus_fail"))
+        self._build_ui()
+        self._sync_theme_visuals()
         return GLib.SOURCE_REMOVE
 
     def _on_copy_sysinfo(self, *_args: object) -> None:

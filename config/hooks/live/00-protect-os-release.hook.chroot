@@ -39,23 +39,37 @@ fi
 mkdir -p /etc/upstream-release
 ln -sf /usr/lib/os-release.debian /etc/upstream-release/os-release
 
-if [ -f /usr/lib/os-release.debian ] && ! grep -q '^ID=amelia' /usr/lib/os-release.debian 2>/dev/null; then
-    (
-        . /usr/lib/os-release.debian
-        cat > /etc/upstream-release/lsb-release <<EOF
-DISTRIB_ID=Debian
-DISTRIB_RELEASE=${VERSION_ID:-testing}
-DISTRIB_CODENAME=${VERSION_CODENAME:-testing}
-DISTRIB_DESCRIPTION="${PRETTY_NAME:-Debian GNU/Linux}"
-EOF
-    )
+# Keep the sync logic in a script. Embedding it directly in apt.conf makes
+# APT's string escaping interact badly with shell quotes and printf escapes.
+cat > /usr/libexec/amelia-sync-upstream-release <<'SYNC_EOF'
+#!/bin/sh
+set -eu
+
+release_file=/usr/lib/os-release.debian
+[ -r "$release_file" ] || exit 0
+if grep -q '^ID=amelia' "$release_file"; then
+    exit 0
 fi
+
+. "$release_file"
+mkdir -p /etc/upstream-release
+printf 'DISTRIB_ID=Debian\nDISTRIB_RELEASE=%s\nDISTRIB_CODENAME=%s\nDISTRIB_DESCRIPTION="%s"\n' \
+    "${VERSION_ID:-stable}" \
+    "${VERSION_CODENAME:-stable}" \
+    "${PRETTY_NAME:-Debian GNU/Linux}" \
+    > /etc/upstream-release/lsb-release
+if [ -x /usr/libexec/amelia-lotus-sources ]; then
+    /usr/libexec/amelia-lotus-sources --sync || true
+fi
+SYNC_EOF
+chmod 0755 /usr/libexec/amelia-sync-upstream-release
+/usr/libexec/amelia-sync-upstream-release
 
 # 5. Keep /etc/upstream-release/lsb-release synced whenever base-files upgrades /usr/lib/os-release.debian
 mkdir -p /etc/apt/apt.conf.d
 cat > /etc/apt/apt.conf.d/99-amelia-upstream-release << 'APT_EOF'
 DPkg::Post-Invoke {
-    "if [ -f /usr/lib/os-release.debian ] && ! grep -q '^ID=amelia' /usr/lib/os-release.debian 2>/dev/null; then . /usr/lib/os-release.debian; printf 'DISTRIB_ID=Debian\nDISTRIB_RELEASE=%s\nDISTRIB_CODENAME=%s\nDISTRIB_DESCRIPTION=\"%s\"\n' \"${VERSION_ID:-testing}\" \"${VERSION_CODENAME:-testing}\" \"${PRETTY_NAME:-Debian GNU/Linux}\" > /etc/upstream-release/lsb-release; fi";
+    "/usr/libexec/amelia-sync-upstream-release";
 };
 APT_EOF
 
